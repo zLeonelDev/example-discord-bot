@@ -1,81 +1,96 @@
 # Example Discord Bot Template
 
-A clean, modular, and easy-to-use Discord bot template built with [discord.js v14](https://discord.js.org/). This template is designed to be a solid starting point for any Discord bot project, featuring a robust command and event handler.
+A basic Discord bot template using [discord.js v14](https://discord.js.org/). Includes a command handler, event handler, and slash command deployment.
 
-## 🚀 Features
+## Features
 
-- **Modular Command Handler**: Organically load commands from the `commands/` directory.
-- **Event Handler**: Organized event management in the `events/` directory.
-- **Slash Commands**: Pre-configured for Discord's Application Commands.
-- **Auto-Deployment**: Commands can be automatically deployed on startup or manually via script.
-- **Environment Support**: Secure configuration using `dotenv`.
-- **Clean Structure**: Modern JavaScript (CommonJS) with error handling and logging in English.
+- **Command Handler:** Loads commands from the `commands/` directory.
+- **Event Handler:** Loads event listeners from the `events/` directory.
+- **Slash Commands:** Uses Discord Application Commands.
+- **Command Deployment:** Deploy commands automatically on startup or separately using a script.
+- **Environment Variables:** Uses `dotenv` to load configuration.
+- **CommonJS:** Written in JavaScript using CommonJS modules.
 
-## 🛠️ Prerequisites
+## Requirements
 
-- [Node.js](https://nodejs.org/) (v16.11.0 or higher recommended)
-- A Discord Bot Token (from the [Discord Developer Portal](https://discord.com/developers/applications))
+- [Node.js](https://nodejs.org/) v16.11.0 or higher.
+- A Discord application and bot token from the [Discord Developer Portal](https://discord.com/developers/applications).
 
-## 📦 Installation
+## Installation
 
-1. **Clone the repository:**
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/zLeonelDev/example-discord-bot.git
    cd example-discord-bot
    ```
 
-2. **Install dependencies:**
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. **Setup environment variables:**
-   Copy the `.env.example` file to `.env` and fill in your credentials:
+3. Create your environment file:
+
    ```bash
    cp .env.example .env
    ```
-   Open `.env` and add your `TOKEN` and `CLIENT_ID`.
 
-## ⚙️ Configuration
+4. Open `.env` and configure your bot credentials.
 
-Your `.env` file should look like this:
+## Configuration
+
+The `.env` file requires the following variables:
 
 ```env
 TOKEN=your_bot_token_here
 CLIENT_ID=your_application_client_id_here
 ```
 
-## 🎮 Usage
+- `TOKEN`: Your Discord bot token.
+- `CLIENT_ID`: Your Discord application ID.
 
-### Start the Bot
+## Usage
 
-This will load all commands, events, and deploy your slash commands to Discord.
+### Start the bot
 
 ```bash
 npm start
 ```
 
-### Deploy Commands Only
+This starts the bot and deploys its slash commands.
 
-If you only want to refresh your slash commands without starting the bot:
+### Deploy commands
+
+To deploy commands without starting the bot:
 
 ```bash
 npm run deploy
 ```
 
-## 📂 Project Structure
+## Project Structure
 
-- `index.js`: The main entry point of the bot.
-- `commands/`: Place your command files here.
-- `events/`: Place your event listener files here.
-- `helpers/`: Utility scripts like `deployCmds.js`.
-- `.env`: (Ignored by git) Private configuration.
+```text
+.
+├── commands/
+├── events/
+├── helpers/
+│   └── deployCmds.js
+├── .env.example
+├── index.js
+└── package.json
+```
 
-## 📝 Adding New Commands
+- `index.js`: Main entry point.
+- `commands/`: Bot commands.
+- `events/`: Discord event listeners.
+- `helpers/`: Utility scripts.
+- `.env`: Local environment configuration (not tracked by Git).
 
-Create a new file in the `commands/` folder (e.g., `hello.js`):
+## Adding Commands
+
+Create a new JavaScript file inside `commands/`. For example, `hello.js`:
 
 ```javascript
 const { SlashCommandBuilder } = require("discord.js");
@@ -84,12 +99,15 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("hello")
     .setDescription("Greets the user"),
+
   async execute(interaction) {
     await interaction.reply("Hello there!");
   },
 };
 ```
 
-## 📄 License
+The command handler will load the file automatically.
 
-This project is open-source and available under the [MIT License](LICENSE).
+## License
+
+This project is available under the [MIT License](LICENSE).
